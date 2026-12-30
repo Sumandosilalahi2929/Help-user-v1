@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Remote Bantu</title>
+<style>
+  body { margin: 0; font: 15px "Segoe UI", sans-serif; background: #eef2f5; color: #16232e; }
+  main { padding: 24px; display: grid; gap: 20px; max-width: 560px; }
+  input, button { font: inherit; padding: 9px 12px; }
+  button { background: #0b5cad; color: #fff; border: 0; cursor: pointer; }
+  #code { font-size: 44px; letter-spacing: 4px; font-weight: 600; }
+  #banner { background: #c62828; color: #fff; padding: 16px 24px; font-size: 18px; }
+  #banner button { background: #fff; color: #c62828; margin-left: 16px; }
+  video { width: 100vw; height: calc(100vh - 50px); background: #000; object-fit: contain; outline: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <div id="banner" hidden>Komputer ini sedang dikendalikan dari jauh.<button id="stopHost">Putuskan</button></div>
+  <main id="home">
+    <label>Alamat server <input id="server" value="ws://localhost:8080" size="32"></label>
+    <section>
+      <h3>Minta bantuan</h3>
+      <button id="share">Buat kode</button>
+      <div id="code"></div>
+    </section>
+    <section>
+      <h3>Bantu orang lain</h3>
+      <input id="target" placeholder="Kode 9 angka" maxlength="9">
+      <button id="connect">Hubungkan</button>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <div id="viewer" hidden>
+    <button id="stopViewer">Putuskan</button>
+    <video id="video" autoplay muted tabindex="0"></video>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
